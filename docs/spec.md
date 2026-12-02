@@ -272,17 +272,17 @@ up early instead of at the end.
 
 ### 10.1 How each iteration runs
 
-1. **Branch.** Create one branch per iteration from `main`, for example
-   `iter/1-first-reply`. Merge this spec to `main` first so every iteration
-   starts from it.
+1. **Branch.** Development happens on `dev`. Create one feature branch per
+   iteration from `dev`, for example `feature-iter1-first-reply`. Merge this
+   spec into `dev` first so every iteration starts from it.
 2. **Build the Core logic and its tests first**, then wire up the page. The
    rules live in `NPCConversation.Core`, so they can be checked without
    launching the app.
 3. **Check it.** All unit tests pass, the app builds for Windows, and the
    iteration's requirements (the FR numbers listed below) are checked by hand
    with a real Ollama model.
-4. **Merge** through a pull request. Keep the iteration small enough to review
-   in one sitting.
+4. **Merge** the feature branch back into `dev` through a pull request. Keep
+   the iteration small enough to review in one sitting.
 5. **Update this spec** if a decision changed while building. The spec should
    always describe the app as it is meant to be.
 
