@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="NPCConversation.Core.Tests/NPCConversation.Core.Tests.csproj" />
+  <Project Path="NPCConversation.Core/NPCConversation.Core.csproj" />
   <Project Path="NPCConversation/NPCConversation.csproj" />
 </Solution>

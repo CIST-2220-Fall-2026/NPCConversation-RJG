@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using NPCConversation.Core;
+using OllamaSharp;
 
 namespace NPCConversation
 {
@@ -14,6 +16,9 @@ namespace NPCConversation
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
+
+            // One shared client for the local Ollama server; it is thread-safe and reuses its HTTP connection.
+            builder.Services.AddSingleton<IOllamaApiClient>(_ => new OllamaApiClient(OllamaDefaults.Endpoint));
 
 #if DEBUG
     		builder.Logging.AddDebug();
