@@ -264,6 +264,51 @@ The MVP is done when, on Windows with Ollama 0.40.0 or later running and at leas
 - [ ] With Ollama stopped, the app shows a clear message and does not crash.
 - [ ] All unit tests pass.
 
-## 10. Open questions
+## 10. Delivery plan
+
+The MVP is built in small iterations. Each one ends with an app that builds,
+runs and does something new end to end, so problems with Ollama or the UI show
+up early instead of at the end.
+
+### 10.1 How each iteration runs
+
+1. **Branch.** Create one branch per iteration from `main`, for example
+   `iter/1-first-reply`. Merge this spec to `main` first so every iteration
+   starts from it.
+2. **Build the Core logic and its tests first**, then wire up the page. The
+   rules live in `NPCConversation.Core`, so they can be checked without
+   launching the app.
+3. **Check it.** All unit tests pass, the app builds for Windows, and the
+   iteration's requirements (the FR numbers listed below) are checked by hand
+   with a real Ollama model.
+4. **Merge** through a pull request. Keep the iteration small enough to review
+   in one sitting.
+5. **Update this spec** if a decision changed while building. The spec should
+   always describe the app as it is meant to be.
+
+### 10.2 Iterations
+
+| # | Goal | Requirements | Done when |
+|---|---|---|---|
+| 0 | **Foundations.** Add `NPCConversation.Core` and `NPCConversation.Core.Tests` to the solution, add the OllamaSharp package, register `OllamaApiClient` in `MauiProgram`, and remove the template's counter page content. | Section 7 | The solution builds; one placeholder test passes; the app opens to an empty page. |
+| 1 | **First streamed reply.** Stage directions editor, history list and player input. Uses the first installed model with default temperature. | FR-6 to FR-11, tests 1–3 | Typing stage directions and a line produces a streamed in-character reply; changing the stage directions changes the next reply. |
+| 2 | **Models and errors.** Model picker, refresh button and status line. Handles Ollama not running, no models, and failed requests. | FR-1 to FR-5, section 6, test 10 | Switching models works; stopping Ollama shows a clear message and the app does not crash. |
+| 3 | **Control the reply.** Stop button and temperature slider; controls disabled while a reply streams. | FR-12 to FR-16, tests 4–5 | A reply can be stopped part way and the partial text is kept; temperature is sent with requests. |
+| 4 | **Reset and retry.** New conversation button and Retry on the last NPC reply. | FR-17 to FR-20, tests 6, 9 | History clears without losing the stage directions; Retry replaces only the last reply. |
+| 5 | **Edit player lines.** Edit, Save and Cancel on Player messages. | FR-21 to FR-24, tests 7–8 | An earlier line can be changed while later messages stay put. |
+| 6 | **Polish and sign-off.** Layout and auto-scroll, keyboard behaviour (Enter to send), a short README for testers (installing Ollama 0.40+, pulling a model, running the app). | Section 9 | Every acceptance criterion in section 9 is ticked. |
+
+### 10.3 Why this order
+
+- **Iteration 1 goes straight to streaming.** Streaming from Ollama into a MAUI
+  list is the riskiest technical part, so it is proven first. The app is useful
+  for real testing of stage directions from this point on.
+- **Error handling comes second**, before more features, because every later
+  iteration is easier to test when failures are visible instead of silent.
+- **Stop comes before Retry and Edit**, since those two depend on the
+  per-message state (streaming, stopped, error) that Stop introduces.
+- **Polish comes last** so layout work is not redone as controls are added.
+
+## 11. Open questions
 
 None at present.
