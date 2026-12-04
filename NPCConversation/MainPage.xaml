@@ -4,8 +4,8 @@
              x:Class="NPCConversation.MainPage"
              Title="NPC Conversation Tester">
 
-    <!-- Iteration 0 placeholder. Stage directions, conversation history and
-         player input are added in iteration 1 (see docs/spec.md section 10). -->
+    <!-- Iteration 0 placeholder. The conversation list and input are added in
+         iteration 1, stage directions in iteration 2 (see docs/spec.md section 10). -->
     <Grid Padding="30">
         <Label
             Text="NPC Conversation Tester"
