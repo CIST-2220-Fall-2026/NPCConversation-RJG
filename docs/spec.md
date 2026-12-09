@@ -273,7 +273,7 @@ up early instead of at the end.
 ### 10.1 How each iteration runs
 
 1. **Branch.** Development happens on `dev`. Create one feature branch per
-   iteration from `dev`, for example `feature-iter1-first-reply`. Merge this
+   iteration from `dev`, for example `feature-iter1-basic-chat`. Merge this
    spec into `dev` first so every iteration starts from it.
 2. **Build the Core logic and its tests first**, then wire up the page. The
    rules live in `NPCConversation.Core`, so they can be checked without
@@ -291,18 +291,22 @@ up early instead of at the end.
 | # | Goal | Requirements | Done when |
 |---|---|---|---|
 | 0 | **Foundations.** Add `NPCConversation.Core` and `NPCConversation.Core.Tests` to the solution, add the OllamaSharp package, register `OllamaApiClient` in `MauiProgram`, and remove the template's counter page content. | Section 7 | The solution builds; one placeholder test passes; the app opens to an empty page. |
-| 1 | **First streamed reply.** Stage directions editor, history list and player input. Uses the first installed model with default temperature. | FR-6 to FR-11, tests 1–3 | Typing stage directions and a line produces a streamed in-character reply; changing the stage directions changes the next reply. |
-| 2 | **Models and errors.** Model picker, refresh button and status line. Handles Ollama not running, no models, and failed requests. | FR-1 to FR-5, section 6, test 10 | Switching models works; stopping Ollama shows a clear message and the app does not crash. |
-| 3 | **Control the reply.** Stop button and temperature slider; controls disabled while a reply streams. | FR-12 to FR-16, tests 4–5 | A reply can be stopped part way and the partial text is kept; temperature is sent with requests. |
-| 4 | **Reset and retry.** New conversation button and Retry on the last NPC reply. | FR-17 to FR-20, tests 6, 9 | History clears without losing the stage directions; Retry replaces only the last reply. |
-| 5 | **Edit player lines.** Edit, Save and Cancel on Player messages. | FR-21 to FR-24, tests 7–8 | An earlier line can be changed while later messages stay put. |
-| 6 | **Polish and sign-off.** Layout and auto-scroll, keyboard behaviour (Enter to send), a short README for testers (installing Ollama 0.40+, pulling a model, running the app). | Section 9 | Every acceptance criterion in section 9 is ticked. |
+| 1 | **Basic chat.** A window that just talks to Ollama: the conversation list with a text input and Send button below it. No stage directions yet. Uses the first installed model with default temperature. Each send includes the earlier turns so Ollama remembers the conversation. | FR-10, FR-11, test 3 | Typing a line and pressing Send shows the line in the list, followed by Ollama's reply streaming in; a follow-up question gets an answer that remembers the earlier turns. |
+| 2 | **Stage directions.** Add the stage directions editor above the conversation list and send its current text as the system message. | FR-6 to FR-9, tests 1–2 | Stage directions produce an in-character reply; changing them changes the next reply while the history stays. |
+| 3 | **Models and errors.** Model picker, refresh button and status line. Handles Ollama not running, no models, and failed requests. | FR-1 to FR-5, section 6, test 10 | Switching models works; stopping Ollama shows a clear message and the app does not crash. |
+| 4 | **Control the reply.** Stop button and temperature slider; controls disabled while a reply streams. | FR-12 to FR-16, tests 4–5 | A reply can be stopped part way and the partial text is kept; temperature is sent with requests. |
+| 5 | **Reset and retry.** New conversation button and Retry on the last NPC reply. | FR-17 to FR-20, tests 6, 9 | History clears without losing the stage directions; Retry replaces only the last reply. |
+| 6 | **Edit player lines.** Edit, Save and Cancel on Player messages. | FR-21 to FR-24, tests 7–8 | An earlier line can be changed while later messages stay put. |
+| 7 | **Polish and sign-off.** Layout and auto-scroll, keyboard behaviour (Enter to send), a short README for testers (installing Ollama 0.40+, pulling a model, running the app). | Section 9 | Every acceptance criterion in section 9 is ticked. |
 
 ### 10.3 Why this order
 
-- **Iteration 1 goes straight to streaming.** Streaming from Ollama into a MAUI
-  list is the riskiest technical part, so it is proven first. The app is useful
-  for real testing of stage directions from this point on.
+- **Iteration 1 is the smallest app that talks to Ollama.** It proves the
+  riskiest technical part, streaming replies from Ollama into a MAUI list,
+  before any NPC-specific features are added. If something is wrong with the
+  connection or the list, it shows up with the least code involved.
+- **Stage directions come next**, on top of a chat that already works. From
+  iteration 2 on, the app is useful for real testing of stage directions.
 - **Error handling comes second**, before more features, because every later
   iteration is easier to test when failures are visible instead of silent.
 - **Stop comes before Retry and Edit**, since those two depend on the

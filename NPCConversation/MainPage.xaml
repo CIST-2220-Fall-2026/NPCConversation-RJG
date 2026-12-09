@@ -1,17 +1,58 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:core="clr-namespace:NPCConversation.Core;assembly=NPCConversation.Core"
              x:Class="NPCConversation.MainPage"
+             x:DataType="core:ConversationSession"
              Title="NPC Conversation Tester">
 
-    <!-- Iteration 0 placeholder. Stage directions, conversation history and
-         player input are added in iteration 1 (see docs/spec.md section 10). -->
-    <Grid Padding="30">
-        <Label
-            Text="NPC Conversation Tester"
-            Style="{StaticResource Headline}"
-            SemanticProperties.HeadingLevel="Level1"
-            VerticalOptions="Center" />
+    <Grid RowDefinitions="*,Auto,Auto" RowSpacing="12" Padding="20">
+
+        <!-- Conversation history, newest at the bottom. -->
+        <CollectionView x:Name="ConversationList"
+                        Grid.Row="0"
+                        ItemsSource="{Binding Messages}"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="core:ConversationMessage">
+                    <Grid ColumnDefinitions="60,*" RowDefinitions="Auto,Auto" Padding="0,6">
+                        <Label Grid.Column="0"
+                               Text="{Binding SpeakerLabel}"
+                               FontAttributes="Bold" />
+                        <Label Grid.Column="1"
+                               Text="{Binding Text}"
+                               LineBreakMode="WordWrap" />
+                        <Label Grid.Row="1"
+                               Grid.Column="1"
+                               Text="{Binding Error}"
+                               IsVisible="{Binding HasError}"
+                               TextColor="{AppThemeBinding Light=#C62828, Dark=#EF9A9A}"
+                               FontSize="12" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Player input directly below the conversation. -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Entry x:Name="PlayerInput"
+                   Grid.Column="0"
+                   Placeholder="Say something to the NPC"
+                   ReturnType="Send"
+                   Completed="OnSendRequested"
+                   TextChanged="OnPlayerInputChanged" />
+            <Button x:Name="SendButton"
+                    Grid.Column="1"
+                    Text="Send"
+                    IsEnabled="False"
+                    Clicked="OnSendRequested" />
+        </Grid>
+
+        <!-- Only shown when Ollama cannot be used, so the developer knows why Send is disabled. -->
+        <Label x:Name="ProblemLabel"
+               Grid.Row="2"
+               IsVisible="False"
+               TextColor="{AppThemeBinding Light=#C62828, Dark=#EF9A9A}" />
     </Grid>
 
 </ContentPage>
